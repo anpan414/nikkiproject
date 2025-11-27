@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}カレンダー{% endblock %}
+
+{% block contents %}
+<br>
+<div class="container">
+    <div class="row">
+        <div class="col-lg-10 mx-auto">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h2 class="text-center mb-4">📅 日記カレンダー</h2>
+                    
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <a href="?year={{ prev_year }}&month={{ prev_month }}" class="btn btn-outline-secondary">← 前月</a>
+                        <h4 class="mb-0">{{ year }}年 {{ month }}月</h4>
+                        <a href="?year={{ next_year }}&month={{ next_month }}" class="btn btn-outline-secondary">次月 →</a>
+                    </div>
+
+                    <table class="table table-bordered text-center">
+                        <thead class="table-light">
+                            <tr>
+                                <th>月</th><th>火</th><th>水</th><th>木</th><th>金</th>
+                                <th class="table-info">土</th><th class="table-danger">日</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for week in calendar %}
+                            <tr>
+                                {% for day in week %}
+                                <td style="height: 80px; vertical-align: top;">
+                                    {% if day != 0 %}
+                                        <div class="fw-bold">{{ day }}</div>
+                                        {% if day in posted_days %}
+                                        <span class="badge bg-success">✓</span>
+                                        {% endif %}
+                                    {% endif %}
+                                </td>
+                                {% endfor %}
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+
+                    <div class="text-center mt-4">
+                        <a href="{% url 'diary:mypage' %}" class="btn btn-secondary">戻る</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

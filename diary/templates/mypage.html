@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% block title %}マイページ{% endblock %}
+
+{% block contents %}
+<br>
+<div class="container">
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="card bg-light">
+                <div class="card-body text-center py-5">
+                    <div class="mb-3">
+                        <span class="fs-1">👤</span>
+                    </div>
+                    <h2>{{ user.username }}さんの日記</h2>
+                    <p class="text-muted mt-3">
+                        {% if object_list.count == 0 %}
+                        まだ日記がありません。最初の日記を書いてみましょう！
+                        {% else %}
+                        これまでに<strong>{{ object_list.count }}</strong>件の日記を書きました
+                        {% endif %}
+                    </p>
+                    <div class="mt-4">
+                        <a href="{% url 'diary:post' %}" class="btn btn-primary btn-lg"> 新しい日記を書く</a>
+                        <a href="{% url 'diary:calendar' %}" class="btn btn-outline-secondary btn-lg"> カレンダー</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% if object_list.count > 0 %}
+    <h4 class="mb-4">あなたの日記</h4>
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        {% for post in object_list %}
+        <div class="col">
+            <div class="card h-100 shadow-sm">
+                {% if post.image %}
+                <img src="{{ post.image.url }}" class="card-img-top" style="height: 200px; object-fit: cover;" alt="{{ post.title }}">
+                {% else %}
+                <div class="card-img-top bg-secondary d-flex align-items-center justify-content-center" style="height: 200px;">
+                    <span class="text-white fs-1">📔</span>
+                </div>
+                {% endif %}
+                
+                <div class="card-body">
+                    <h5 class="card-title">{{ post.title }}</h5>
+                    <p class="card-text text-muted">{{ post.content|truncatewords:15 }}</p>
+                    <div class="d-flex justify-content-between align-items-center mt-3">
+                        <small class="text-muted">
+                            <span class="badge bg-secondary">{{ post.category.title }}</span>
+                        </small>
+                        <small class="text-muted">{{ post.posted_at|date:"Y/m/d" }}</small>
+                    </div>
+                </div>
+                
+                <div class="card-footer bg-white border-0">
+                    <div class="d-flex gap-2">
+                        <a href="{% url 'diary:diary_detail' post.pk %}" class="btn btn-sm btn-outline-primary flex-fill">詳細</a>
+                        <a href="{% url 'diary:diary_delete' post.pk %}" class="btn btn-sm btn-outline-danger">削除</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+</div>
+
+{% include "pagination.html" %}
+{% endblock %}

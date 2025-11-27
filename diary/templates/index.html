@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% block title %}日記ギャラリー{% endblock %}
+
+{% block contents %}
+<section class="py-5 text-center bg-light">
+    <div class="container">
+        <div class="row py-lg-5">
+            <div class="col-lg-8 mx-auto">
+                <h1 class="fw-bold">日記ギャラリー</h1>
+                <p class="lead text-muted mt-3">
+                    日々の思い出を記録して、振り返ろう。<br>
+                    あなたの日常を大切に残していきましょう。
+                </p>
+                {% if user.is_authenticated %}
+                <p class="mt-4">
+                    <a href="{% url 'diary:post' %}" class="btn btn-primary btn-lg">📝 日記を書く</a>
+                    <a href="{% url 'diary:calendar' %}" class="btn btn-outline-secondary btn-lg">📅 カレンダー</a>
+                </p>
+                {% else %}
+                <p class="mt-4">
+                    <a href="{% url 'accounts:signup' %}" class="btn btn-primary btn-lg">今すぐ始める</a>
+                    <a href="{% url 'accounts:login' %}" class="btn btn-outline-secondary btn-lg">ログイン</a>
+                </p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="container mt-4">
+    <div class="text-center mb-4">
+        <h5>カテゴリーで絞り込む</h5>
+    </div>
+</div>
+
+<div class="container py-4">
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        {% for post in object_list %}
+        <div class="col">
+            <div class="card h-100 shadow-sm hover-card">
+                {% if post.image %}
+                <img src="{{ post.image.url }}" class="card-img-top" style="height: 200px; object-fit: cover;" alt="{{ post.title }}">
+                {% else %}
+                <div class="card-img-top bg-secondary d-flex align-items-center justify-content-center" style="height: 200px;">
+                    <span class="text-white fs-1">📔</span>
+                </div>
+                {% endif %}
+                
+                <div class="card-body">
+                    <h5 class="card-title">{{ post.title }}</h5>
+                    <p class="card-text text-muted">{{ post.content|truncatewords:15 }}</p>
+                    <div class="d-flex justify-content-between align-items-center mt-3">
+                        <small class="text-muted">
+                            <span class="badge bg-secondary">{{ post.category.title }}</span>
+                        </small>
+                        <small class="text-muted">{{ post.posted_at|date:"m/d" }}</small>
+                    </div>
+                </div>
+                
+                <div class="card-footer bg-white border-0">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="d-flex align-items-center gap-3">
+                            <a href="{% url 'diary:user_list' post.user.id %}" class="text-decoration-none">
+                                <small class="text-muted">👤 {{ post.user.username }}</small>
+                            </a>
+                            <small class="text-muted">❤️ {{ post.likes.count }}</small>
+                        </div>
+                        <a href="{% url 'diary:diary_detail' post.pk %}" class="btn btn-sm btn-outline-primary">読む</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% include "pagination.html" %}
+
+<style>
+.hover-card {
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.hover-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15) !important;
+}
+</style>
+{% endblock %}

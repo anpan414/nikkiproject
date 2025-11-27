@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}コメント削除{% endblock %}
+
+{% block contents %}
+<br>
+<div class="container">
+    <div class="row">
+        <div class="col offset-3">
+            <form method="POST">
+                <br>
+                <p>このコメントを削除してもいいですか？</p>
+                <p class="text-muted">{{ object.content|truncatewords:20 }}</p>
+                {% csrf_token %}
+                <button class="btn btn-danger my-2" type="submit">削除</button>
+                <a href="{% url 'diary:diary_detail' object.diary_post.pk %}" class="btn btn-secondary my-2">キャンセル</a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
